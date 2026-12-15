@@ -84,8 +84,7 @@ def main(argv=None):
             print(json.dumps({"path": str(path), "error": f"{type(exc).__name__}: {exc}"}))
             continue
         row = {"path": str(path), "exp_id": report.get("exp_id"), "metric": report.get("metric"),
-               "task_completed": report.get("task_completed"), "attainment": attainment(report.get("metric"),
-                                                                                       report.get("quantities"))}
+               "task_completed": report.get("task_completed"), "attainment": of_report(report)}
         if args.json:
             print(json.dumps(row, ensure_ascii=False))
         else:
